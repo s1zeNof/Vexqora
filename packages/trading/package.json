@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./radar": "./src/radar/contracts.ts",
     "./scalping-economics": "./src/scalping-economics.ts"
   },
   "scripts": {
