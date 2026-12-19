@@ -39,6 +39,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: "#000000" }}>
       <TopNav
+        radarEnabled={process.env.RADAR_OWNER_ID?.toLowerCase() === user.id}
         account={account}
         availableBalance={availableBalance}
         userEmail={user.email ?? ""}

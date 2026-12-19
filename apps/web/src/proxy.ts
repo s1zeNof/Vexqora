@@ -31,7 +31,16 @@ export async function proxy(request: NextRequest) {
     }
   }
 
-  await supabase.auth.getUser();
+  const { data: { user } } = await supabase.auth.getUser();
+  const owner = process.env.RADAR_OWNER_ID?.toLowerCase();
+  if (owner && user?.id !== owner) {
+    if (request.nextUrl.pathname.startsWith("/api/")) {
+      return NextResponse.json({ error: "Private workspace" }, { status: user ? 403 : 401 });
+    }
+    if (request.nextUrl.pathname.startsWith("/dashboard")) {
+      return NextResponse.redirect(new URL(user ? "/login?error=Private+workspace" : "/login", request.url));
+    }
+  }
   return response;
 }
 

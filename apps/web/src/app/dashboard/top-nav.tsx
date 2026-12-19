@@ -7,6 +7,7 @@ import { VexqoraLogo } from "../../components/logo";
 import { signOut } from "../login/actions";
 
 interface TopNavProps {
+  radarEnabled: boolean;
   account: { id: string; label: string; environment: "demo" | "live"; exchange: string } | null;
   availableBalance: number | null;
   userEmail: string;
@@ -17,7 +18,7 @@ type IconName = "pulse" | "signals" | "scalping" | "bots" | "desk" | "positions"
 type NavItem = { label: string; href: string; icon: IconName; match?: (path: string) => boolean };
 type NavGroup = { id: string; label: string; items: NavItem[] };
 
-const navGroups: NavGroup[] = [
+const baseGroups: NavGroup[] = [
   {
     id: "trading",
     label: "Trading",
@@ -70,7 +71,10 @@ function NavIcon({ name }: { name: IconName }) {
   return <svg className="terminal-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
 }
 
-export function TopNav({ account, availableBalance, userEmail, displayName }: TopNavProps) {
+export function TopNav({ account, availableBalance, userEmail, displayName, radarEnabled }: TopNavProps) {
+  const navGroups: NavGroup[] = radarEnabled ? baseGroups.map(group => group.id === "trading" ? {
+    ...group, items: [{ label: "Signal Radar", href: "/dashboard/radar", icon: "scalping" }, ...group.items]
+  } : group) : baseGroups;
   const pathname = usePathname();
   const router = useRouter();
   const navRef = useRef<HTMLElement>(null);

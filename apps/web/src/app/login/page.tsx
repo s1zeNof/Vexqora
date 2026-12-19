@@ -50,9 +50,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <button formAction={signIn} className="button primary" style={{ width: "100%", marginTop: "4px" }}>
             Sign In
           </button>
-          <button formAction={signUp} className="button secondary" style={{ width: "100%" }}>
+          {!process.env.RADAR_OWNER_ID && <button formAction={signUp} className="button secondary" style={{ width: "100%" }}>
             Create Account
-          </button>
+          </button>}
         </form>
       </div>
     </div>

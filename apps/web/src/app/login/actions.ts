@@ -19,6 +19,7 @@ export async function signIn(formData: FormData) {
 }
 
 export async function signUp(formData: FormData) {
+  if (process.env.RADAR_OWNER_ID) redirect("/login?error=Private+workspace");
   const email = readTextField(formData, "email");
   const password = readTextField(formData, "password");
   const supabase = await createSupabaseServerClient();
