@@ -183,7 +183,7 @@ export async function GET(request: NextRequest) {
         // display timestamp named created_at.
         openPositions = (activeRes.data ?? []).map((trade) => ({
           ...trade,
-          created_at: trade.opened_at ?? new Date().toISOString(),
+          created_at: typeof trade.opened_at === "string" ? trade.opened_at : new Date().toISOString(),
         }));
         closedTrades = closedRes.data ?? [];
 

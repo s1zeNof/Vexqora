@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 import { processJob, type ExecutionJobData } from "./runner";
-import { encryptSecret } from "@crypto-bot/exchange";
+import { encryptSecret, PaperExchangeClient } from "@crypto-bot/exchange";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-const masterKey = "pyU8Aa7fc5SoSt3oqwibpX3z9ZAi5HhmR+vtP/cCG18=";
+const masterKey = Buffer.alloc(32, 7).toString("base64");
 
 describe("processJob", () => {
   it("rejects execution immediately if Emergency Kill Switch is active", async () => {
@@ -150,9 +150,18 @@ describe("processJob", () => {
       paper_balance: 1000
     };
 
-    await expect(
-      processJob(mockSupabase as unknown as SupabaseClient, job, masterKey)
-    ).rejects.toThrow("Maximum daily loss reached");
+    const ticker = vi.spyOn(PaperExchangeClient.prototype, "getTicker").mockResolvedValue({ symbol: "BTCUSDT", lastPrice: 65000 });
+    const instrument = vi.spyOn(PaperExchangeClient.prototype, "getInstrument").mockResolvedValue({
+      symbol: "BTCUSDT", tickSize: 0.1, qtyStep: 0.001, minQty: 0.001, minNotional: 5, maxLeverage: 100
+    });
+    try {
+      await expect(
+        processJob(mockSupabase as unknown as SupabaseClient, job, masterKey)
+      ).rejects.toThrow("Maximum daily loss reached");
+    } finally {
+      ticker.mockRestore();
+      instrument.mockRestore();
+    }
   });
 });
 

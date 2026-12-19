@@ -16,7 +16,7 @@
     "@crypto-bot/trading": "*",
     "@supabase/ssr": "latest",
     "@supabase/supabase-js": "latest",
-    "next": "latest",
+    "next": "16.4.6",
     "react": "latest",
     "react-dom": "latest",
     "zod": "latest"
@@ -29,4 +29,3 @@
     "vitest": "latest"
   }
 }
-
