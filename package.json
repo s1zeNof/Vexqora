@@ -5,6 +5,7 @@
   "workspaces": ["apps/*", "packages/*"],
   "scripts": {
     "dev": "npm run dev --workspace=@crypto-bot/web",
+    "radar": "npm run radar --workspace=@crypto-bot/worker",
     "dev:worker": "npm run dev --workspace=@crypto-bot/worker",
     "dev:local": "powershell -ExecutionPolicy Bypass -File scripts/start-local.ps1 web",
     "dev:local:worker": "powershell -ExecutionPolicy Bypass -File scripts/start-local.ps1 worker",
@@ -16,6 +17,7 @@
     "data:trades": "tsx packages/data-lake/src/cli.ts trades",
     "data:derivatives": "tsx packages/data-lake/src/cli.ts derivatives",
     "data:status": "tsx packages/data-lake/src/cli.ts status",
+    "radar:replay": "node --import tsx packages/data-lake/src/radar-replay.ts",
     "data:backtest": "tsx packages/data-lake/src/backtest-runner.ts",
     "ml:train": "npm run train --workspace=@crypto-bot/ml-engine",
     "ml:serve": "npm run serve --workspace=@crypto-bot/ml-engine"
