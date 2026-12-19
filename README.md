@@ -6,6 +6,10 @@ Signals · Execution · Risk Management · Automation
 
 Demo-first signal execution for Bybit USDT perpetual contracts. The repository is an npm-workspaces monorepo with a Next.js web app, a long-running Node.js worker, shared domain contracts, and Supabase migrations.
 
+## Private Signal Radar
+
+[Українська інструкція запуску](docs/SIGNAL_RADAR_UK.md) covers the owner-only dashboard, the separate read-only scanner, AI configuration, two-computer sync and historical replay. Start the scanner with `npm run radar` after applying its migration and setting the owner ID.
+
 ## Current status
 
 Stages 1-3 and the first Stage 4 vertical slice are implemented: strict TypeScript, authentication, RLS, encrypted credentials, Bybit V5 REST/private WebSocket adapter, demo funding, active-account switching, deterministic signal parsing, risk-based position sizing, chat preview/confirmation, execution jobs, and a mode-agnostic executor with protected exchange-hosted orders.
